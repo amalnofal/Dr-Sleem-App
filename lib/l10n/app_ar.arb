@@ -1,0 +1,10 @@
+{
+  "@@locale": "ar",
+  "appName": "Dr Sleem",
+  "welcome": "أهلًا بك من جديد",
+  "email": "البريد الإلكتروني",
+  "login": "تسجيل الدخول",
+  "liveNow": "بث مباشر الآن",
+  "joinSession": "انضم للحصة",
+  "switchLanguage": "English"
+}

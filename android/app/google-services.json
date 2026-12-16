@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "878610409687",
+    "project_id": "dr-sleem",
+    "storage_bucket": "dr-sleem.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:878610409687:android:402a51bee4cdaa9cda2892",
+        "android_client_info": {
+          "package_name": "com.drsleem.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAvWzi0JturaTsgW7xhdS46pTftLj3NJ6Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

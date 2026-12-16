@@ -1,9 +1,42 @@
 {
   "@@locale": "en",
   "appName": "Dr Sleem",
+  "brandTagline": "Chemistry and physics, live and recorded",
   "welcome": "Welcome back",
+  "loginSubtitle": "Log in to continue to your classes",
   "email": "Email",
+  "password": "Password",
+  "fullName": "Full name",
   "login": "Log in",
+  "logout": "Log out",
+  "createAccount": "Create account",
+  "noAccountYet": "Don't have an account? Sign up",
+  "haveAccount": "Already have an account? Log in",
+  "forgotPassword": "Forgot password?",
+  "sendResetLink": "Send reset link",
+  "resetPasswordHint": "Enter your email and we will send you a link to reset your password.",
+  "resetLinkSent": "If this email is registered, a reset link is on its way. Check your inbox and spam folder.",
+  "passwordRuleLength": "At least {count} characters",
+  "@passwordRuleLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordRuleLetter": "Contains a letter",
+  "passwordRuleNumber": "Contains a number",
+  "passwordTooWeak": "Password does not meet the requirements",
+  "requiredField": "This field is required",
+  "invalidEmail": "Enter a valid email",
+  "errorInvalidCredentials": "Incorrect email or password",
+  "errorEmailInUse": "This email is already registered",
+  "errorWeakPassword": "Password is too weak",
+  "errorNetwork": "No internet connection. Try again.",
+  "errorTooManyRequests": "Too many attempts. Try again later.",
+  "errorUnknown": "Something went wrong. Try again.",
+  "roleStudent": "Student",
+  "roleTeacher": "Teacher",
   "liveNow": "Live now",
   "joinSession": "Join session",
   "switchLanguage": "العربية"

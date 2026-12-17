@@ -9,8 +9,13 @@ abstract final class AuthFailureMapper {
       'wrong-password' =>
         AuthFailureCode.invalidCredentials,
       'email-already-in-use' => AuthFailureCode.emailInUse,
-      'weak-password' => AuthFailureCode.weakPassword,
+      'weak-password' ||
+      'password-does-not-meet-requirements' =>
+        AuthFailureCode.weakPassword,
       'invalid-email' => AuthFailureCode.invalidEmail,
+      'expired-action-code' ||
+      'invalid-action-code' =>
+        AuthFailureCode.invalidResetLink,
       'network-request-failed' || 'unavailable' => AuthFailureCode.network,
       'too-many-requests' => AuthFailureCode.tooManyRequests,
       _ => AuthFailureCode.unknown,

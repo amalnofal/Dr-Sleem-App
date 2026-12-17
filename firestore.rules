@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isTeacher() {
+      return signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+    }
+
+    function ownsGroup(groupId) {
+      return signedIn()
+        && get(/databases/$(database)/documents/groups/$(groupId)).data.teacherId == request.auth.uid;
+    }
+
+    match /users/{uid} {
+      allow get: if isOwner(uid);
+
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'role', 'isPaid', 'paidUntil', 'createdAt'])
+        && request.resource.data.role == 'student'
+        && request.resource.data.isPaid == false
+        && request.resource.data.paidUntil == null
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.email.lower() == request.auth.token.email.lower()
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 200;
+
+      allow update: if isTeacher()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isPaid', 'paidUntil'])
+        && request.resource.data.isPaid is bool
+        && (request.resource.data.paidUntil == null || request.resource.data.paidUntil is timestamp);
+    }
+
+    match /groups/{groupId} {
+      allow read: if signedIn() && resource.data.teacherId == request.auth.uid;
+
+      allow create: if isTeacher()
+        && request.resource.data.keys().hasOnly(['name', 'teacherId', 'joinCode', 'createdAt'])
+        && request.resource.data.teacherId == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 200
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/joinCodes/$(request.resource.data.joinCode)).data.groupId == groupId;
+
+      match /members/{uid} {
+        allow read: if isOwner(uid) || ownsGroup(groupId);
+
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['uid', 'groupId', 'groupName', 'displayName', 'joinCode', 'joinedAt'])
+          && request.resource.data.uid == uid
+          && request.resource.data.groupId == groupId
+          && request.resource.data.displayName is string
+          && request.resource.data.displayName.size() <= 200
+          && request.resource.data.joinedAt == request.time
+          && get(/databases/$(database)/documents/joinCodes/$(request.resource.data.joinCode)).data.groupId == groupId
+          && get(/databases/$(database)/documents/joinCodes/$(request.resource.data.joinCode)).data.groupName == request.resource.data.groupName;
+      }
+    }
+
+    match /{path=**}/members/{memberId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /joinCodes/{code} {
+      allow get: if signedIn();
+
+      allow create: if isTeacher()
+        && request.resource.data.keys().hasOnly(['groupId', 'groupName'])
+        && getAfter(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.teacherId == request.auth.uid
+        && getAfter(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.joinCode == code
+        && getAfter(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.name == request.resource.data.groupName;
+    }
+  }
+}

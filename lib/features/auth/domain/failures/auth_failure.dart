@@ -3,6 +3,7 @@ enum AuthFailureCode {
   emailInUse,
   weakPassword,
   invalidEmail,
+  invalidResetLink,
   network,
   tooManyRequests,
   unknown,

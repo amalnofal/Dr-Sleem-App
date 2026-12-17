@@ -1,1 +1,41 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"dr-sleem","appId":"1:878610409687:android:402a51bee4cdaa9cda2892","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"dr-sleem","configurations":{"android":"1:878610409687:android:402a51bee4cdaa9cda2892","ios":"1:878610409687:ios:b1d23f23de8bd9aada2892","web":"1:878610409687:web:5a4a2adbc06e69fdda2892"}}}}}}
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "dr-sleem",
+          "appId": "1:878610409687:android:402a51bee4cdaa9cda2892",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "dr-sleem",
+          "configurations": {
+            "android": "1:878610409687:android:402a51bee4cdaa9cda2892",
+            "ios": "1:878610409687:ios:b1d23f23de8bd9aada2892",
+            "web": "1:878610409687:web:5a4a2adbc06e69fdda2892"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

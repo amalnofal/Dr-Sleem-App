@@ -34,7 +34,7 @@ class PasswordRulesChecklist extends StatelessWidget {
   String _label(AppLocalizations t, PasswordRule rule) {
     return switch (rule) {
       PasswordRule.minLength => t.passwordRuleLength(PasswordPolicy.minLength),
-      PasswordRule.hasLetter => t.passwordRuleLetter,
+      PasswordRule.hasLowercase => t.passwordRuleLowercase,
       PasswordRule.hasNumber => t.passwordRuleNumber,
     };
   }

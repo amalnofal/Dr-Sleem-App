@@ -1,15 +1,15 @@
-enum PasswordRule { minLength, hasLetter, hasNumber }
+enum PasswordRule { minLength, hasLowercase, hasNumber }
 
 abstract final class PasswordPolicy {
   static const minLength = 8;
 
-  static final _letter = RegExp(r'\p{L}', unicode: true);
-  static final _number = RegExp(r'\p{Nd}', unicode: true);
+  static final _lowercase = RegExp(r'[a-z]');
+  static final _number = RegExp(r'[0-9]');
 
   static bool isSatisfied(PasswordRule rule, String password) {
     return switch (rule) {
       PasswordRule.minLength => password.length >= minLength,
-      PasswordRule.hasLetter => _letter.hasMatch(password),
+      PasswordRule.hasLowercase => _lowercase.hasMatch(password),
       PasswordRule.hasNumber => _number.hasMatch(password),
     };
   }

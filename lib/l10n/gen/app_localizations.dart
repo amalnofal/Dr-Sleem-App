@@ -104,7 +104,7 @@ abstract class AppLocalizations {
   /// No description provided for @brandTagline.
   ///
   /// In en, this message translates to:
-  /// **'Chemistry and physics, live and recorded'**
+  /// **'Your classes, lessons and groups in one place'**
   String get brandTagline;
 
   /// No description provided for @welcome.
@@ -191,17 +191,41 @@ abstract class AppLocalizations {
   /// **'If this email is registered, a reset link is on its way. Check your inbox and spam folder.'**
   String get resetLinkSent;
 
+  /// No description provided for @resetPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get resetPasswordTitle;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @savePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get savePassword;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed. Log in with your new password.'**
+  String get passwordChanged;
+
   /// No description provided for @passwordRuleLength.
   ///
   /// In en, this message translates to:
   /// **'At least {count} characters'**
   String passwordRuleLength(int count);
 
-  /// No description provided for @passwordRuleLetter.
+  /// No description provided for @passwordRuleLowercase.
   ///
   /// In en, this message translates to:
-  /// **'Contains a letter'**
-  String get passwordRuleLetter;
+  /// **'Contains a lowercase letter (a-z)'**
+  String get passwordRuleLowercase;
 
   /// No description provided for @passwordRuleNumber.
   ///
@@ -242,8 +266,14 @@ abstract class AppLocalizations {
   /// No description provided for @errorWeakPassword.
   ///
   /// In en, this message translates to:
-  /// **'Password is too weak'**
+  /// **'Password does not meet the requirements'**
   String get errorWeakPassword;
+
+  /// No description provided for @errorInvalidResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'This link is invalid or has expired. Request a new one.'**
+  String get errorInvalidResetLink;
 
   /// No description provided for @errorNetwork.
   ///
@@ -274,6 +304,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teacher'**
   String get roleTeacher;
+
+  /// No description provided for @groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get groups;
+
+  /// No description provided for @createGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Create group'**
+  String get createGroup;
+
+  /// No description provided for @joinGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Join group'**
+  String get joinGroup;
+
+  /// No description provided for @groupNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get groupNameLabel;
+
+  /// No description provided for @groupCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group code'**
+  String get groupCodeLabel;
+
+  /// No description provided for @groupCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code from your teacher'**
+  String get groupCodeHint;
+
+  /// No description provided for @copyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get copyCode;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get codeCopied;
+
+  /// No description provided for @groupCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Group created'**
+  String get groupCreated;
+
+  /// No description provided for @groupJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined the group'**
+  String get groupJoined;
+
+  /// No description provided for @noGroupsTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups yet. Create your first group and share its code with your students.'**
+  String get noGroupsTeacher;
+
+  /// No description provided for @noGroupsStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not in any group yet. Join one with the code from your teacher.'**
+  String get noGroupsStudent;
+
+  /// No description provided for @members.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get members;
+
+  /// No description provided for @noMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'No students have joined yet.'**
+  String get noMembers;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @join.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get join;
+
+  /// No description provided for @errorInvalidGroupCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is not valid. Check it and try again.'**
+  String get errorInvalidGroupCode;
 
   /// No description provided for @liveNow.
   ///

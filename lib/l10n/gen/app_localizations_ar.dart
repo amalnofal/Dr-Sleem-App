@@ -13,7 +13,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appName => 'Dr Sleem';
 
   @override
-  String get brandTagline => 'كيمياء وفيزياء، بث مباشر ودروس مسجلة';
+  String get brandTagline => 'حصصك ودروسك ومجموعاتك في مكان واحد';
 
   @override
   String get welcome => 'أهلًا بك من جديد';
@@ -60,12 +60,25 @@ class AppLocalizationsAr extends AppLocalizations {
       'إذا كان هذا البريد مسجّلًا، فقد أرسلنا إليه رابط الاستعادة. تحقق من صندوق الوارد والرسائل غير المرغوبة.';
 
   @override
+  String get resetPasswordTitle => 'اختر كلمة مرور جديدة';
+
+  @override
+  String get newPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get savePassword => 'حفظ كلمة المرور';
+
+  @override
+  String get passwordChanged =>
+      'تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.';
+
+  @override
   String passwordRuleLength(int count) {
     return '$count أحرف على الأقل';
   }
 
   @override
-  String get passwordRuleLetter => 'تحتوي على حرف';
+  String get passwordRuleLowercase => 'تحتوي على حرف إنجليزي صغير (a-z)';
 
   @override
   String get passwordRuleNumber => 'تحتوي على رقم';
@@ -87,7 +100,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorEmailInUse => 'هذا البريد الإلكتروني مسجّل بالفعل';
 
   @override
-  String get errorWeakPassword => 'كلمة المرور ضعيفة جدًا';
+  String get errorWeakPassword => 'كلمة المرور لا تستوفي الشروط';
+
+  @override
+  String get errorInvalidResetLink =>
+      'الرابط غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.';
 
   @override
   String get errorNetwork => 'لا يوجد اتصال بالإنترنت. حاول مرة أخرى.';
@@ -103,6 +120,63 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get roleTeacher => 'مدرس';
+
+  @override
+  String get groups => 'المجموعات';
+
+  @override
+  String get createGroup => 'إنشاء مجموعة';
+
+  @override
+  String get joinGroup => 'الانضمام لمجموعة';
+
+  @override
+  String get groupNameLabel => 'اسم المجموعة';
+
+  @override
+  String get groupCodeLabel => 'كود المجموعة';
+
+  @override
+  String get groupCodeHint => 'اكتب الكود الذي أعطاك إياه المدرس';
+
+  @override
+  String get copyCode => 'نسخ الكود';
+
+  @override
+  String get codeCopied => 'تم نسخ الكود';
+
+  @override
+  String get groupCreated => 'تم إنشاء المجموعة';
+
+  @override
+  String get groupJoined => 'تم الانضمام للمجموعة';
+
+  @override
+  String get noGroupsTeacher =>
+      'لا توجد مجموعات بعد. أنشئ أول مجموعة وشارك كودها مع طلابك.';
+
+  @override
+  String get noGroupsStudent =>
+      'لم تنضم إلى أي مجموعة بعد. انضم بالكود الذي أعطاك إياه المدرس.';
+
+  @override
+  String get members => 'الأعضاء';
+
+  @override
+  String get noMembers => 'لم ينضم أي طالب بعد.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get create => 'إنشاء';
+
+  @override
+  String get join => 'انضمام';
+
+  @override
+  String get errorInvalidGroupCode =>
+      'هذا الكود غير صحيح. تأكد منه وحاول مرة أخرى.';
 
   @override
   String get liveNow => 'بث مباشر الآن';

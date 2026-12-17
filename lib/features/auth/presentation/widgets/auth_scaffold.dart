@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/utils/responsive.dart';
+import '../../../../core/widgets/animated_background.dart';
 import 'auth_brand_panel.dart';
 import 'auth_form_content.dart';
 
@@ -32,19 +33,24 @@ class AuthScaffold extends StatelessWidget {
               child: content,
             ),
           ),
-        ScreenSize.medium => Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsetsDirectional.all(24),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 480),
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.all(32),
-                    child: content,
+        ScreenSize.medium => Stack(
+            children: [
+              const Positioned.fill(child: AnimatedBackground()),
+              Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsetsDirectional.all(24),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.all(32),
+                        child: content,
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
         ScreenSize.expanded => Row(
             children: [

@@ -13,7 +13,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Dr Sleem';
 
   @override
-  String get brandTagline => 'Chemistry and physics, live and recorded';
+  String get brandTagline => 'Your classes, lessons and groups in one place';
 
   @override
   String get welcome => 'Welcome back';
@@ -60,12 +60,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'If this email is registered, a reset link is on its way. Check your inbox and spam folder.';
 
   @override
+  String get resetPasswordTitle => 'Set a new password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get savePassword => 'Save password';
+
+  @override
+  String get passwordChanged =>
+      'Password changed. Log in with your new password.';
+
+  @override
   String passwordRuleLength(int count) {
     return 'At least $count characters';
   }
 
   @override
-  String get passwordRuleLetter => 'Contains a letter';
+  String get passwordRuleLowercase => 'Contains a lowercase letter (a-z)';
 
   @override
   String get passwordRuleNumber => 'Contains a number';
@@ -86,7 +99,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorEmailInUse => 'This email is already registered';
 
   @override
-  String get errorWeakPassword => 'Password is too weak';
+  String get errorWeakPassword => 'Password does not meet the requirements';
+
+  @override
+  String get errorInvalidResetLink =>
+      'This link is invalid or has expired. Request a new one.';
 
   @override
   String get errorNetwork => 'No internet connection. Try again.';
@@ -102,6 +119,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleTeacher => 'Teacher';
+
+  @override
+  String get groups => 'Groups';
+
+  @override
+  String get createGroup => 'Create group';
+
+  @override
+  String get joinGroup => 'Join group';
+
+  @override
+  String get groupNameLabel => 'Group name';
+
+  @override
+  String get groupCodeLabel => 'Group code';
+
+  @override
+  String get groupCodeHint => 'Enter the code from your teacher';
+
+  @override
+  String get copyCode => 'Copy code';
+
+  @override
+  String get codeCopied => 'Code copied';
+
+  @override
+  String get groupCreated => 'Group created';
+
+  @override
+  String get groupJoined => 'You joined the group';
+
+  @override
+  String get noGroupsTeacher =>
+      'No groups yet. Create your first group and share its code with your students.';
+
+  @override
+  String get noGroupsStudent =>
+      'You are not in any group yet. Join one with the code from your teacher.';
+
+  @override
+  String get members => 'Members';
+
+  @override
+  String get noMembers => 'No students have joined yet.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get join => 'Join';
+
+  @override
+  String get errorInvalidGroupCode =>
+      'This code is not valid. Check it and try again.';
 
   @override
   String get liveNow => 'Live now';

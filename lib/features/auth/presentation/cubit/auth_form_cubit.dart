@@ -27,6 +27,18 @@ class AuthFormCubit extends Cubit<AuthFormState> {
     return _run(() => _repository.sendPasswordReset(email));
   }
 
+  Future<void> confirmPasswordReset({
+    required String code,
+    required String newPassword,
+  }) {
+    return _run(
+      () => _repository.confirmPasswordReset(
+        code: code,
+        newPassword: newPassword,
+      ),
+    );
+  }
+
   Future<void> _run(Future<void> Function() action) async {
     _emit(const AuthFormState(status: AuthFormStatus.submitting));
 

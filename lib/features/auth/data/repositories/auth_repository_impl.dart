@@ -80,6 +80,16 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<void> confirmPasswordReset({
+    required String code,
+    required String newPassword,
+  }) {
+    return _guard(
+      () => _auth.confirmPasswordReset(code: code, newPassword: newPassword),
+    );
+  }
+
+  @override
   Future<void> signOut() => _auth.signOut();
 
   Future<void> _ensureProfile(User user) async {

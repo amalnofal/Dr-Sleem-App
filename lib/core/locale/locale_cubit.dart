@@ -9,7 +9,7 @@ class LocaleCubit extends Cubit<Locale> {
 
   static Future<LocaleCubit> load() async {
     final prefs = await SharedPreferences.getInstance();
-    return LocaleCubit(Locale(prefs.getString(_key) ?? 'ar'));
+    return LocaleCubit(Locale(prefs.getString(_key) ?? 'en'));
   }
 
   Future<void> setLocale(Locale locale) async {

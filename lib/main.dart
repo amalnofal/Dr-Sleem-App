@@ -9,6 +9,9 @@ import 'core/locale/locale_cubit.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/domain/repositories/auth_repository.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
+import 'features/auth/presentation/utils/password_reset_link.dart';
+import 'features/groups/data/repositories/groups_repository_impl.dart';
+import 'features/groups/domain/repositories/groups_repository.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -21,14 +24,19 @@ Future<void> main() async {
   );
 
   runApp(
-    RepositoryProvider<AuthRepository>.value(
-      value: authRepository,
+    MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<AuthRepository>.value(value: authRepository),
+        RepositoryProvider<GroupsRepository>.value(
+          value: GroupsRepositoryImpl(FirebaseFirestore.instance),
+        ),
+      ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider.value(value: localeCubit),
           BlocProvider(create: (_) => AuthCubit(authRepository)),
         ],
-        child: const DrSleemApp(),
+        child: DrSleemApp(resetCode: PasswordResetLink.codeFrom(Uri.base)),
       ),
     ),
   );

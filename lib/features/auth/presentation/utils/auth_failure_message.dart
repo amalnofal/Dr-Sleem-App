@@ -8,6 +8,7 @@ extension AuthFailureMessage on AuthFailureCode {
       AuthFailureCode.emailInUse => t.errorEmailInUse,
       AuthFailureCode.weakPassword => t.errorWeakPassword,
       AuthFailureCode.invalidEmail => t.invalidEmail,
+      AuthFailureCode.invalidResetLink => t.errorInvalidResetLink,
       AuthFailureCode.network => t.errorNetwork,
       AuthFailureCode.tooManyRequests => t.errorTooManyRequests,
       AuthFailureCode.unknown => t.errorUnknown,

@@ -1,22 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/group.dart';
+import 'membership_status_chip.dart';
 
 class GroupCard extends StatelessWidget {
   const GroupCard({
     super.key,
     required this.group,
-    this.showCode = false,
+    this.trailing,
     this.onTap,
   });
 
   final Group group;
-  final bool showCode;
+  final Widget? trailing;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final status = group.status;
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -32,6 +34,7 @@ class GroupCard extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 4,
                   children: [
                     Text(
                       group.name,
@@ -39,11 +42,11 @@ class GroupCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    if (showCode)
-                      Text(group.joinCode, style: theme.textTheme.bodySmall),
+                    if (status != null) MembershipStatusChip(status: status),
                   ],
                 ),
               ),
+              ?trailing,
             ],
           ),
         ),

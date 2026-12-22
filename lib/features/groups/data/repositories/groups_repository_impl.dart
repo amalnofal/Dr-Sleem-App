@@ -3,7 +3,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../domain/entities/group.dart';
 import '../../domain/entities/group_member.dart';
 import '../../domain/failures/group_failure.dart';
-import '../../domain/policies/join_code.dart';
 import '../../domain/repositories/groups_repository.dart';
 import '../mappers/group_mapper.dart';
 import '../mappers/member_mapper.dart';
@@ -11,15 +10,21 @@ import '../mappers/member_mapper.dart';
 class GroupsRepositoryImpl implements GroupsRepository {
   GroupsRepositoryImpl(this._firestore);
 
-  static const _maxCodeAttempts = 5;
-
   final FirebaseFirestore _firestore;
 
   CollectionReference<Map<String, dynamic>> get _groups =>
       _firestore.collection('groups');
 
-  CollectionReference<Map<String, dynamic>> get _joinCodes =>
-      _firestore.collection('joinCodes');
+  CollectionReference<Map<String, dynamic>> _members(String groupId) =>
+      _groups.doc(groupId).collection('members');
+
+  @override
+  Stream<List<Group>> watchAllGroups() {
+    return _groups
+        .orderBy('createdAt')
+        .snapshots()
+        .map((snapshot) => snapshot.docs.map(GroupMapper.fromGroupDoc).toList());
+  }
 
   @override
   Stream<List<Group>> watchTeacherGroups(String teacherId) {
@@ -48,77 +53,65 @@ class GroupsRepositoryImpl implements GroupsRepository {
 
   @override
   Stream<List<GroupMember>> watchMembers(String groupId) {
-    return _groups
-        .doc(groupId)
-        .collection('members')
+    return _members(groupId)
         .orderBy('joinedAt', descending: true)
         .snapshots()
         .map((snapshot) => snapshot.docs.map(MemberMapper.fromDoc).toList());
   }
 
   @override
+  Stream<int> watchPendingCount(String groupId) {
+    return _members(groupId)
+        .where('status', isEqualTo: 'pending')
+        .snapshots()
+        .map((snapshot) => snapshot.size);
+  }
+
+  @override
   Future<void> createGroup({required String teacherId, required String name}) {
     return _guard(() async {
-      for (var attempt = 0; attempt < _maxCodeAttempts; attempt++) {
-        final created = await _tryCreate(
-          teacherId: teacherId,
-          name: name.trim(),
-          code: JoinCode.generate(),
-        );
-        if (created) return;
-      }
-      throw const GroupFailure(GroupFailureCode.unknown);
+      await _groups.add(
+        GroupMapper.newGroup(teacherId: teacherId, name: name.trim()),
+      );
     });
   }
 
   @override
-  Future<void> joinGroup({
+  Future<void> requestToJoin({
+    required Group group,
     required String uid,
     required String displayName,
-    required String code,
+    required String phone,
+    required String email,
   }) {
-    return _guard(() async {
-      final cleanCode = JoinCode.normalize(code);
-      if (cleanCode == null) {
-        throw const GroupFailure(GroupFailureCode.invalidCode);
-      }
-
-      final codeData = (await _joinCodes.doc(cleanCode).get()).data();
-      if (codeData == null) {
-        throw const GroupFailure(GroupFailureCode.invalidCode);
-      }
-
-      final groupId = codeData['groupId'] as String;
-      await _groups.doc(groupId).collection('members').doc(uid).set(
-            MemberMapper.newMember(
+    return _guard(
+      () => _members(group.id).doc(uid).set(
+            MemberMapper.newRequest(
               uid: uid,
-              groupId: groupId,
-              groupName: codeData['groupName'] as String,
+              groupId: group.id,
+              groupName: group.name,
               displayName: displayName,
-              joinCode: cleanCode,
+              phone: phone,
+              email: email,
             ),
-          );
-    });
+          ),
+    );
   }
 
-  Future<bool> _tryCreate({
-    required String teacherId,
-    required String name,
-    required String code,
+  @override
+  Future<void> setMemberStatus({
+    required String groupId,
+    required String uid,
+    required MembershipStatus status,
   }) {
-    final groupRef = _groups.doc();
-    final codeRef = _joinCodes.doc(code);
+    return _guard(
+      () => _members(groupId).doc(uid).update({'status': status.name}),
+    );
+  }
 
-    return _firestore.runTransaction((transaction) async {
-      if ((await transaction.get(codeRef)).exists) return false;
-
-      transaction.set(
-        groupRef,
-        GroupMapper.newGroup(teacherId: teacherId, name: name, joinCode: code),
-      );
-      transaction.set(codeRef, {'groupId': groupRef.id, 'groupName': name});
-      return true;
-    });
+  @override
+  Future<void> rejectRequest({required String groupId, required String uid}) {
+    return _guard(() => _members(groupId).doc(uid).delete());
   }
 
   Future<void> _guard(Future<void> Function() action) async {

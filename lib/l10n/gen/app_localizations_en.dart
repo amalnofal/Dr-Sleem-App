@@ -28,9 +28,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get password => 'Password';
 
   @override
-  String get fullName => 'Full name';
-
-  @override
   String get login => 'Log in';
 
   @override
@@ -127,22 +124,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createGroup => 'Create group';
 
   @override
-  String get joinGroup => 'Join group';
-
-  @override
   String get groupNameLabel => 'Group name';
-
-  @override
-  String get groupCodeLabel => 'Group code';
-
-  @override
-  String get groupCodeHint => 'Enter the code from your teacher';
-
-  @override
-  String get copyCode => 'Copy code';
-
-  @override
-  String get codeCopied => 'Code copied';
 
   @override
   String get groupCreated => 'Group created';
@@ -151,18 +133,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupJoined => 'You joined the group';
 
   @override
-  String get noGroupsTeacher =>
-      'No groups yet. Create your first group and share its code with your students.';
-
-  @override
-  String get noGroupsStudent =>
-      'You are not in any group yet. Join one with the code from your teacher.';
+  String get noGroupsTeacher => 'No groups yet. Create a group for each grade.';
 
   @override
   String get members => 'Members';
 
   @override
-  String get noMembers => 'No students have joined yet.';
+  String get noMembers => 'No students yet.';
 
   @override
   String get cancel => 'Cancel';
@@ -171,17 +148,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get create => 'Create';
 
   @override
-  String get join => 'Join';
-
-  @override
-  String get errorInvalidGroupCode =>
-      'This code is not valid. Check it and try again.';
-
-  @override
   String get liveNow => 'Live now';
 
   @override
   String get joinSession => 'Join session';
+
+  @override
+  String get chooseGradeTitle => 'Choose your grade';
+
+  @override
+  String get chooseGradeHint =>
+      'Pick your grade to send a join request to your teacher.';
+
+  @override
+  String get noGradesYet =>
+      'Your teacher hasn\'t added any grades yet. Try again later.';
+
+  @override
+  String get sendRequest => 'Send request';
+
+  @override
+  String get sendRequestMessage =>
+      'Your request will be sent to the teacher for approval.';
+
+  @override
+  String get statusPending => 'Waiting for approval';
+
+  @override
+  String get statusRemoved => 'Access stopped. Contact your teacher.';
+
+  @override
+  String get joinRequests => 'Join requests';
+
+  @override
+  String get noRequests => 'No new requests.';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get suspend => 'Suspend';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get suspendedMembers => 'Suspended';
+
+  @override
+  String get suspendTitle => 'Suspend this student?';
+
+  @override
+  String get suspendMessage =>
+      'They won\'t be able to access the class until you restore them.';
+
+  @override
+  String get firstName => 'First name';
+
+  @override
+  String get lastName => 'Last name';
+
+  @override
+  String get lastNameHint => 'Example: Mohamed Ali';
+
+  @override
+  String get phone => 'Mobile number';
+
+  @override
+  String get errorInvalidPhone =>
+      'Enter a valid Egyptian mobile number (11 digits)';
 
   @override
   String get switchLanguage => 'العربية';

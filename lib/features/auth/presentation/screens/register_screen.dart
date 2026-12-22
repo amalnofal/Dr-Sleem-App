@@ -2,15 +2,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../l10n/gen/app_localizations.dart';
+import '../../domain/policies/phone_policy.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../cubit/auth_form_cubit.dart';
-import '../utils/auth_validators.dart';
 import '../widgets/auth_form_listener.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/auth_submit_button.dart';
 import '../widgets/email_field.dart';
+import '../widgets/name_fields.dart';
 import '../widgets/password_field.dart';
 import '../widgets/password_rules_checklist.dart';
+import '../widgets/phone_field.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -21,7 +23,9 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _name = TextEditingController();
+  final _firstName = TextEditingController();
+  final _lastName = TextEditingController();
+  final _phone = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
   late final AuthFormCubit _cubit =
@@ -29,7 +33,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   void dispose() {
-    _name.dispose();
+    _firstName.dispose();
+    _lastName.dispose();
+    _phone.dispose();
     _email.dispose();
     _password.dispose();
     _cubit.close();
@@ -38,8 +44,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
+    final name = '${_firstName.text} ${_lastName.text}'
+        .trim()
+        .replaceAll(RegExp(r'\s+'), ' ');
+
     _cubit.signUp(
-      name: _name.text,
+      name: name,
+      phone: PhonePolicy.normalize(_phone.text),
       email: _email.text,
       password: _password.text,
     );
@@ -59,12 +70,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
           child: AuthScaffold(
             title: t.createAccount,
             children: [
-              TextFormField(
-                controller: _name,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(labelText: t.fullName),
-                validator: (value) => AuthValidators.notEmpty(t, value),
-              ),
+              NameFields(firstName: _firstName, lastName: _lastName),
+              PhoneField(controller: _phone),
               EmailField(controller: _email),
               PasswordField(
                 controller: _password,

@@ -1,15 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../domain/entities/group.dart';
+import '../../domain/entities/group_member.dart';
 
 abstract final class GroupMapper {
   static Group fromGroupDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data()!;
-    return Group(
-      id: doc.id,
-      name: data['name'] as String? ?? '',
-      joinCode: data['joinCode'] as String? ?? '',
-    );
+    return Group(id: doc.id, name: data['name'] as String? ?? '');
   }
 
   static Group fromMemberDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
@@ -17,8 +14,16 @@ abstract final class GroupMapper {
     return Group(
       id: data['groupId'] as String? ?? '',
       name: data['groupName'] as String? ?? '',
-      joinCode: data['joinCode'] as String? ?? '',
+      status: statusFrom(data['status'] as String?),
     );
+  }
+
+  static MembershipStatus statusFrom(String? value) {
+    return switch (value) {
+      'pending' => MembershipStatus.pending,
+      'removed' => MembershipStatus.removed,
+      _ => MembershipStatus.active,
+    };
   }
 
   static List<QueryDocumentSnapshot<Map<String, dynamic>>> newestFirst(
@@ -41,12 +46,10 @@ abstract final class GroupMapper {
   static Map<String, dynamic> newGroup({
     required String teacherId,
     required String name,
-    required String joinCode,
   }) {
     return {
       'name': name,
       'teacherId': teacherId,
-      'joinCode': joinCode,
       'createdAt': FieldValue.serverTimestamp(),
     };
   }

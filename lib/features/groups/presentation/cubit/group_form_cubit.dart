@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../domain/entities/group.dart';
 import '../../domain/failures/group_failure.dart';
 import '../../domain/repositories/groups_repository.dart';
 import 'group_form_state.dart';
@@ -13,13 +14,21 @@ class GroupFormCubit extends Cubit<GroupFormState> {
     return _run(() => _repository.createGroup(teacherId: teacherId, name: name));
   }
 
-  Future<void> joinGroup({
+  Future<void> requestToJoin({
+    required Group group,
     required String uid,
     required String displayName,
-    required String code,
+    required String phone,
+    required String email,
   }) {
     return _run(
-      () => _repository.joinGroup(uid: uid, displayName: displayName, code: code),
+      () => _repository.requestToJoin(
+        group: group,
+        uid: uid,
+        displayName: displayName,
+        phone: phone,
+        email: email,
+      ),
     );
   }
 

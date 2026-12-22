@@ -6,6 +6,7 @@ import '../../../../l10n/gen/app_localizations.dart';
 import '../../domain/entities/group.dart';
 import '../screens/group_details_screen.dart';
 import 'group_card.dart';
+import 'pending_requests_badge.dart';
 
 class GroupsGrid extends StatelessWidget {
   const GroupsGrid({super.key, required this.groups, required this.isTeacher});
@@ -21,12 +22,10 @@ class GroupsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-
     if (groups.isEmpty) {
       return EmptyState(
         icon: Icons.groups_outlined,
-        message: isTeacher ? t.noGroupsTeacher : t.noGroupsStudent,
+        message: AppLocalizations.of(context).noGroupsTeacher,
       );
     }
 
@@ -45,8 +44,9 @@ class GroupsGrid extends StatelessWidget {
           final group = groups[index];
           return GroupCard(
             group: group,
-            showCode: isTeacher,
             onTap: isTeacher ? () => _open(context, group) : null,
+            trailing:
+                isTeacher ? PendingRequestsBadge(groupId: group.id) : null,
           );
         },
       ),

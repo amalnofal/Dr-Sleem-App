@@ -9,9 +9,9 @@ import '../../../auth/domain/entities/app_user.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../domain/entities/group.dart';
 import '../../domain/repositories/groups_repository.dart';
+import '../widgets/choose_grade_view.dart';
 import '../widgets/create_group_dialog.dart';
 import '../widgets/groups_grid.dart';
-import '../widgets/join_group_dialog.dart';
 
 class GroupsScreen extends StatelessWidget {
   const GroupsScreen({super.key, required this.user});
@@ -24,12 +24,10 @@ class GroupsScreen extends StatelessWidget {
         : repository.watchStudentGroups(user.uid);
   }
 
-  void _openDialog(BuildContext context) {
+  void _openCreateDialog(BuildContext context) {
     showDialog<void>(
       context: context,
-      builder: (_) => user.isTeacher
-          ? CreateGroupDialog(teacherId: user.uid)
-          : JoinGroupDialog(student: user),
+      builder: (_) => CreateGroupDialog(teacherId: user.uid),
     );
   }
 
@@ -52,14 +50,17 @@ class GroupsScreen extends StatelessWidget {
             ),
           ],
         ),
-        floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => _openDialog(context),
-          icon: Icon(user.isTeacher ? Icons.add : Icons.login),
-          label: Text(user.isTeacher ? t.createGroup : t.joinGroup),
-        ),
+        floatingActionButton: user.isTeacher
+            ? FloatingActionButton.extended(
+                onPressed: () => _openCreateDialog(context),
+                icon: const Icon(Icons.add),
+                label: Text(t.createGroup),
+              )
+            : null,
         body: WatchView<List<Group>>(
-          builder: (context, groups) =>
-              GroupsGrid(groups: groups, isTeacher: user.isTeacher),
+          builder: (context, groups) => !user.isTeacher && groups.isEmpty
+              ? ChooseGradeView(student: user)
+              : GroupsGrid(groups: groups, isTeacher: user.isTeacher),
         ),
       ),
     );

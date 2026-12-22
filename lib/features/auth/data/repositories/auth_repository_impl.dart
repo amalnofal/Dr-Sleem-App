@@ -43,6 +43,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> signUp({
     required String name,
+    required String phone,
     required String email,
     required String password,
   }) {
@@ -59,6 +60,7 @@ class AuthRepositoryImpl implements AuthRepository {
               UserMapper.newStudent(
                 email: cleanEmail,
                 displayName: name.trim(),
+                phone: phone,
               ),
             );
       } catch (_) {

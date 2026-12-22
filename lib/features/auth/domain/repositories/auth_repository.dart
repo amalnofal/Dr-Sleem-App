@@ -9,6 +9,7 @@ abstract interface class AuthRepository {
 
   Future<void> signUp({
     required String name,
+    required String phone,
     required String email,
     required String password,
   });

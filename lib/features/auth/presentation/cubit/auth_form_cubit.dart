@@ -15,11 +15,17 @@ class AuthFormCubit extends Cubit<AuthFormState> {
 
   Future<void> signUp({
     required String name,
+    required String phone,
     required String email,
     required String password,
   }) {
     return _run(
-      () => _repository.signUp(name: name, email: email, password: password),
+      () => _repository.signUp(
+        name: name,
+        phone: phone,
+        email: email,
+        password: password,
+      ),
     );
   }
 

@@ -131,12 +131,6 @@ abstract class AppLocalizations {
   /// **'Password'**
   String get password;
 
-  /// No description provided for @fullName.
-  ///
-  /// In en, this message translates to:
-  /// **'Full name'**
-  String get fullName;
-
   /// No description provided for @login.
   ///
   /// In en, this message translates to:
@@ -317,41 +311,11 @@ abstract class AppLocalizations {
   /// **'Create group'**
   String get createGroup;
 
-  /// No description provided for @joinGroup.
-  ///
-  /// In en, this message translates to:
-  /// **'Join group'**
-  String get joinGroup;
-
   /// No description provided for @groupNameLabel.
   ///
   /// In en, this message translates to:
   /// **'Group name'**
   String get groupNameLabel;
-
-  /// No description provided for @groupCodeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Group code'**
-  String get groupCodeLabel;
-
-  /// No description provided for @groupCodeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the code from your teacher'**
-  String get groupCodeHint;
-
-  /// No description provided for @copyCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy code'**
-  String get copyCode;
-
-  /// No description provided for @codeCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Code copied'**
-  String get codeCopied;
 
   /// No description provided for @groupCreated.
   ///
@@ -368,14 +332,8 @@ abstract class AppLocalizations {
   /// No description provided for @noGroupsTeacher.
   ///
   /// In en, this message translates to:
-  /// **'No groups yet. Create your first group and share its code with your students.'**
+  /// **'No groups yet. Create a group for each grade.'**
   String get noGroupsTeacher;
-
-  /// No description provided for @noGroupsStudent.
-  ///
-  /// In en, this message translates to:
-  /// **'You are not in any group yet. Join one with the code from your teacher.'**
-  String get noGroupsStudent;
 
   /// No description provided for @members.
   ///
@@ -386,7 +344,7 @@ abstract class AppLocalizations {
   /// No description provided for @noMembers.
   ///
   /// In en, this message translates to:
-  /// **'No students have joined yet.'**
+  /// **'No students yet.'**
   String get noMembers;
 
   /// No description provided for @cancel.
@@ -401,18 +359,6 @@ abstract class AppLocalizations {
   /// **'Create'**
   String get create;
 
-  /// No description provided for @join.
-  ///
-  /// In en, this message translates to:
-  /// **'Join'**
-  String get join;
-
-  /// No description provided for @errorInvalidGroupCode.
-  ///
-  /// In en, this message translates to:
-  /// **'This code is not valid. Check it and try again.'**
-  String get errorInvalidGroupCode;
-
   /// No description provided for @liveNow.
   ///
   /// In en, this message translates to:
@@ -424,6 +370,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Join session'**
   String get joinSession;
+
+  /// No description provided for @chooseGradeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your grade'**
+  String get chooseGradeTitle;
+
+  /// No description provided for @chooseGradeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your grade to send a join request to your teacher.'**
+  String get chooseGradeHint;
+
+  /// No description provided for @noGradesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your teacher hasn\'t added any grades yet. Try again later.'**
+  String get noGradesYet;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get sendRequest;
+
+  /// No description provided for @sendRequestMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request will be sent to the teacher for approval.'**
+  String get sendRequestMessage;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval'**
+  String get statusPending;
+
+  /// No description provided for @statusRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Access stopped. Contact your teacher.'**
+  String get statusRemoved;
+
+  /// No description provided for @joinRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Join requests'**
+  String get joinRequests;
+
+  /// No description provided for @noRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No new requests.'**
+  String get noRequests;
+
+  /// No description provided for @approve.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approve;
+
+  /// No description provided for @reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reject;
+
+  /// No description provided for @suspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend'**
+  String get suspend;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @suspendedMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get suspendedMembers;
+
+  /// No description provided for @suspendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend this student?'**
+  String get suspendTitle;
+
+  /// No description provided for @suspendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'They won\'t be able to access the class until you restore them.'**
+  String get suspendMessage;
+
+  /// No description provided for @firstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get firstName;
+
+  /// No description provided for @lastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get lastName;
+
+  /// No description provided for @lastNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: Mohamed Ali'**
+  String get lastNameHint;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get phone;
+
+  /// No description provided for @errorInvalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Egyptian mobile number (11 digits)'**
+  String get errorInvalidPhone;
 
   /// No description provided for @switchLanguage.
   ///

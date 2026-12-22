@@ -28,9 +28,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get password => 'كلمة المرور';
 
   @override
-  String get fullName => 'الاسم بالكامل';
-
-  @override
   String get login => 'تسجيل الدخول';
 
   @override
@@ -128,22 +125,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createGroup => 'إنشاء مجموعة';
 
   @override
-  String get joinGroup => 'الانضمام لمجموعة';
-
-  @override
   String get groupNameLabel => 'اسم المجموعة';
-
-  @override
-  String get groupCodeLabel => 'كود المجموعة';
-
-  @override
-  String get groupCodeHint => 'اكتب الكود الذي أعطاك إياه المدرس';
-
-  @override
-  String get copyCode => 'نسخ الكود';
-
-  @override
-  String get codeCopied => 'تم نسخ الكود';
 
   @override
   String get groupCreated => 'تم إنشاء المجموعة';
@@ -153,17 +135,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noGroupsTeacher =>
-      'لا توجد مجموعات بعد. أنشئ أول مجموعة وشارك كودها مع طلابك.';
-
-  @override
-  String get noGroupsStudent =>
-      'لم تنضم إلى أي مجموعة بعد. انضم بالكود الذي أعطاك إياه المدرس.';
+      'لا توجد مجموعات بعد. أنشئ مجموعة لكل صف دراسي.';
 
   @override
   String get members => 'الأعضاء';
 
   @override
-  String get noMembers => 'لم ينضم أي طالب بعد.';
+  String get noMembers => 'لا يوجد طلاب بعد.';
 
   @override
   String get cancel => 'إلغاء';
@@ -172,17 +150,73 @@ class AppLocalizationsAr extends AppLocalizations {
   String get create => 'إنشاء';
 
   @override
-  String get join => 'انضمام';
-
-  @override
-  String get errorInvalidGroupCode =>
-      'هذا الكود غير صحيح. تأكد منه وحاول مرة أخرى.';
-
-  @override
   String get liveNow => 'بث مباشر الآن';
 
   @override
   String get joinSession => 'انضم للحصة';
+
+  @override
+  String get chooseGradeTitle => 'اختر صفك الدراسي';
+
+  @override
+  String get chooseGradeHint => 'اختر صفك لإرسال طلب الانضمام إلى المدرس.';
+
+  @override
+  String get noGradesYet => 'لم يضف المدرس أي صف بعد. حاول لاحقًا.';
+
+  @override
+  String get sendRequest => 'إرسال الطلب';
+
+  @override
+  String get sendRequestMessage => 'سيصل طلبك إلى المدرس للموافقة عليه.';
+
+  @override
+  String get statusPending => 'في انتظار الموافقة';
+
+  @override
+  String get statusRemoved => 'تم إيقاف دخولك. تواصل مع المدرس.';
+
+  @override
+  String get joinRequests => 'طلبات الانضمام';
+
+  @override
+  String get noRequests => 'لا توجد طلبات جديدة.';
+
+  @override
+  String get approve => 'قبول';
+
+  @override
+  String get reject => 'رفض';
+
+  @override
+  String get suspend => 'إيقاف';
+
+  @override
+  String get restore => 'استرجاع';
+
+  @override
+  String get suspendedMembers => 'الموقوفون';
+
+  @override
+  String get suspendTitle => 'إيقاف هذا الطالب؟';
+
+  @override
+  String get suspendMessage => 'لن يستطيع دخول الصف حتى تسترجعه.';
+
+  @override
+  String get firstName => 'الاسم الأول';
+
+  @override
+  String get lastName => 'الاسم الأخير';
+
+  @override
+  String get lastNameHint => 'مثال: محمد علي';
+
+  @override
+  String get phone => 'رقم الموبايل';
+
+  @override
+  String get errorInvalidPhone => 'أدخل رقم موبايل مصري صحيح (11 رقم)';
 
   @override
   String get switchLanguage => 'English';

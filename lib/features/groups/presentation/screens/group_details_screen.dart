@@ -7,37 +7,60 @@ import '../../../../core/widgets/watch_view.dart';
 import '../../../../l10n/gen/app_localizations.dart';
 import '../../domain/entities/group.dart';
 import '../../domain/entities/group_member.dart';
+import '../../domain/failures/group_failure.dart';
 import '../../domain/repositories/groups_repository.dart';
-import '../widgets/group_code_card.dart';
-import '../widgets/members_list.dart';
+import '../cubit/member_actions_cubit.dart';
+import '../utils/group_failure_message.dart';
+import '../widgets/members_panel.dart';
 
 class GroupDetailsScreen extends StatelessWidget {
   const GroupDetailsScreen({super.key, required this.group});
 
   final Group group;
 
+  void _showError(BuildContext context, GroupFailureCode? code) {
+    if (code == null) return;
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(code.message(AppLocalizations.of(context)))),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
+    final expanded = context.screenSize == ScreenSize.expanded;
 
-    return BlocProvider(
-      create: (context) => WatchCubit<List<GroupMember>>(
-        context.read<GroupsRepository>().watchMembers(group.id),
-      ),
-      child: Scaffold(
-        appBar: AppBar(title: Text(group.name)),
-        body: ContentWidth(
-          child: ListView(
-            padding: EdgeInsetsDirectional.all(context.isCompact ? 16 : 32),
-            children: [
-              GroupCodeCard(code: group.joinCode),
-              const SizedBox(height: 24),
-              Text(t.members, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 8),
-              WatchView<List<GroupMember>>(
-                builder: (context, members) => MembersList(members: members),
-              ),
-            ],
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => WatchCubit<List<GroupMember>>(
+            context.read<GroupsRepository>().watchMembers(group.id),
+          ),
+        ),
+        BlocProvider(
+          create: (context) => MemberActionsCubit(
+            context.read<GroupsRepository>(),
+            group.id,
+          ),
+        ),
+      ],
+      child: BlocListener<MemberActionsCubit, GroupFailureCode?>(
+        listenWhen: (previous, current) => current != null,
+        listener: _showError,
+        child: Scaffold(
+          appBar: AppBar(title: Text(group.name)),
+          body: ContentWidth(
+            maxWidth: expanded ? 1100 : 720,
+            child: ListView(
+              padding: EdgeInsetsDirectional.all(context.isCompact ? 16 : 32),
+              children: [
+                WatchView<List<GroupMember>>(
+                  builder: (context, members) => MembersPanel(members: members),
+                ),
+              ],
+            ),
           ),
         ),
       ),
